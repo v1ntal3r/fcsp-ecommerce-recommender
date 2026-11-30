@@ -9,7 +9,10 @@ import pandas as pd
 
 PRODUCTS_PATH = "data/raw/amazon_products.csv"
 CATEGORIES_PATH = "data/raw/amazon_categories.csv"
-N_ROWS = 50_000 # we later decided to use 20 especially due to sorting algorythms, with 2^15 meaning 15 splits for merge sort to be able to use
+# How many rows to READ (testing only): 50_000 = fast, None = full 1.4M file.
+# Not the final sample size clean_dataset.py later keeps ~20_000 products
+# (log2(20_000) 14.3, MergeSort splits ~15 levels deep making it a lot easier to sort 20000 files for the ui 
+N_ROWS = None
 
 
 def first_look(products, categories):
@@ -47,7 +50,7 @@ def count_zero_prices(products):
 
 
 def find_valid_products(products):
-    """Step 5: keep only products with price > 0 and stars > 0."""
+    """keep only products with price > 0 and stars > 0."""
     matches = 0
     for row in products.itertuples():
         if row.price > 0 and row.stars > 0:
@@ -63,7 +66,7 @@ def find_valid_products(products):
 
 
 def best_sellers(valid):
-    """Step 5, task 2: how many valid products are best sellers."""
+    """how many valid products are best sellers."""
     n_best = valid["isBestSeller"].sum()
     print("best sellers:", n_best)
 
@@ -74,16 +77,52 @@ def best_sellers(valid):
     print(bestsellers.shape)
 
 
+def merge_categories(valid, categories):
+    """add category_name to every valid product."""
+    merged = valid.merge(categories, left_on="category_id", right_on="id")
+    print(merged.shape)
+    print(merged[["title", "price", "category_id", "category_name"]].head())
+    return merged
+
+
+# Limit the 248 categories down to 10 and ~20_000 products
+def pick_categories(merged):
+    # find 30 most popular categories within the valid sample
+    counts = merged["category_name"].value_counts()
+    print(counts.head(30))
+
+    #group by category name, only take the price column into account, find the median in this case
+    median_price = merged.groupby("category_name")["price"].median()
+    
+    #find the mean of bestsellers through the 1 and 0, for the bestsellers to find the percentage
+    best_share = merged.groupby("category_name")["isBestSeller"].mean() * 100
+
+#make a table where all of these data sets are connected 
+    overview = pd.DataFrame({
+        "products": counts,
+        "median_price": median_price,
+        "best_%": best_share,
+    })
+
+    # only categories with enough products, biggest first
+    overview = overview[overview["products"] >= 2000]
+    for column in ["median_price", "best_%", "products"]:
+        print(f"\n=== sorted by {column} ===")
+        print(overview.sort_values(column, ascending=False).head(30))
+    return overview
+
+
 def main():
     products = pd.read_csv(PRODUCTS_PATH, nrows=N_ROWS)
     categories = pd.read_csv(CATEGORIES_PATH)
 
-    # Comment steps in or out (Cmd + /) to see only what you're working on
     # first_look(products, categories)
     # info_and_describe(products)
     # count_zero_prices(products)
     valid = find_valid_products(products)
-    best_sellers(valid)
+    # best_sellers(valid)
+    merged = merge_categories(valid, categories)   
+    pick_categories(merged)
 
 if __name__ == "__main__":
     main()
