@@ -1,8 +1,8 @@
 """Explore the raw Kaggle data before cleaning it.
 
-Owner: Vincent. Run from the repo root:  python3 src/data/explore_dataset.py
+Owner: Vincent. python3 src/data/explore_dataset.py
 
-Findings saved on my pc in a obsidian file
+Findings saved on my pc in a file and shown in the presentation later
 """
 
 import pandas as pd
@@ -116,11 +116,11 @@ def main():
     products = pd.read_csv(PRODUCTS_PATH, nrows=N_ROWS)
     categories = pd.read_csv(CATEGORIES_PATH)
 
-    # first_look(products, categories)
-    # info_and_describe(products)
-    # count_zero_prices(products)
+    first_look(products, categories)
+    info_and_describe(products)
+    count_zero_prices(products)
     valid = find_valid_products(products)
-    # best_sellers(valid)
+    best_sellers(valid)
     merged = merge_categories(valid, categories)   
     pick_categories(merged)
 
