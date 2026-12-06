@@ -12,15 +12,17 @@ join cat names
 compute discount
 """
 import pandas as pd
+import numpy as np
 
 PRODUCTS_PATH = "data/raw/amazon_products.csv"
 CATEGORIES_PATH = "data/raw/amazon_categories.csv"
 OUTPUT_PATH = "data/products.csv"
 CATEGORIES = ["Computers & Tablets", "Men's Shoes", "Kids' Furniture", "Camera & Photo", "Video Games", 
               "Women's Clothing", "Toys & Games", "Sports & Fitness", "Kitchen & Dining", "Craft Supplies & Materials"]
-USD_TO_EUR = 0.92356090 #price at 5.12.2026 12:43 from xe.com
+USD_TO_EUR = 1/1.0813 # Deutsche Bundesbank exchangerate average of 2023 from ECV reference (same year as data set)
 SEED = 25112026 #simply the date we started working on this (to keep results repreducable)
 PER_CATEGORY = 2000
+
 
 def load_valid(products, categories):
     """Keep products with price, stars > 0 and add category_name"""
@@ -37,7 +39,7 @@ def keep_categories(df):
     
     
 def match_columns(df):
-    """Rename columns to the Product attribute names and keep only those 8, other two will be added later"""
+    """Rename columns to the Product attribute names and keep only those 8 we agreed on, other two will be added later"""
     df = df.rename(columns={"stars": "rating", 
                             "asin": "product_id",
                             "title": "name",
@@ -52,11 +54,24 @@ def match_columns(df):
 
 
 def convert_prices(df):
-    pass
+    """check where list prices are not greater than price, assign current price to list, apply discounts and conversions"""
+    df = df.copy()
+    mask = df["price"] >= df["list_price"] # check if list price is not greater than price
+    df.loc[mask, "list_price"] = df["price"] # assign current price to list price
+    df["discount"] = ((df["list_price"] - df["price"]) / df["list_price"] * 100).round(1)   #discount
+    df["price"] = (df["price"] * USD_TO_EUR).round(2) #conversion
+    df["list_price"] = (df["list_price"] * USD_TO_EUR).round(2) #conversion
+    return df
+
+
+def add_stock(df):
+    """random number generator with our SEED, give random stock value between 0 and 100 to each item"""
+    df = df.copy()
+    rng = np.random.default_rng(SEED)
+    df["stock"] = rng.integers(0, 101, size=len(df))
+    return df
     
-def add_stick(df):
-    pass
-    
+
 def Per_cat_2000(df):
     pass
 
@@ -70,6 +85,9 @@ def main():
     merged = load_valid(products, categories)
     kept = keep_categories(merged)
     matched = match_columns(kept)
+    converted = convert_prices(matched)
+    stock = add_stock(converted)
+    
 
 
 if __name__ == "__main__":
