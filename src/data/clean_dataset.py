@@ -5,8 +5,7 @@ Owner: Vincent. Run once:  python3 -m src.data.clean_dataset
 Input (not in Git, too big): data/raw/amazon_products.csv and
 data/raw/amazon_categories.csv from Kaggle
 
-about 20,000 rows, write data/products.csv.
-keep 10 categories decided, sample 20000, 2000 per category
+keep 10 categories decided, sample 20000 total, 2000 per category
 drop price 0 and undrated products
 join cat names
 compute discount
@@ -19,9 +18,11 @@ CATEGORIES_PATH = "data/raw/amazon_categories.csv"
 OUTPUT_PATH = "data/products.csv"
 CATEGORIES = ["Computers & Tablets", "Men's Shoes", "Kids' Furniture", "Camera & Photo", "Video Games", 
               "Women's Clothing", "Toys & Games", "Sports & Fitness", "Kitchen & Dining", "Craft Supplies & Materials"]
-USD_TO_EUR = 1/1.0813 # Deutsche Bundesbank exchangerate average of 2023 from ECV reference (same year as data set)
+USD_TO_EUR = 1/1.0813 # Deutsche Bundesbank exchangerate average of 2023 from ECB reference (same year as data set)
 SEED = 25112026 #simply the date we started working on this (to keep results repreducable)
 PER_CATEGORY = 2000
+COLUMNS = ["product_id", "name", "category", "price", "list_price",
+           "discount", "rating", "review_count", "is_bestseller", "stock"]
 
 
 def load_valid(products, categories):
@@ -72,11 +73,15 @@ def add_stock(df):
     return df
     
 
-def Per_cat_2000(df):
-    pass
+def sample_per_cat(df):
+    """Select PER_CATEGORY (2000) random rows from each category with our seed"""
+    return df.groupby("category").sample(n=PER_CATEGORY, random_state=SEED)
+    
 
 def write_product_csv(df, path):
-    pass
+    """write the cleaned products to csv, in the correct column order"""
+    df = df[COLUMNS]
+    df.to_csv(path, index=False)
     
 
 def main():
@@ -86,11 +91,13 @@ def main():
     kept = keep_categories(merged)
     matched = match_columns(kept)
     converted = convert_prices(matched)
-    stock = add_stock(converted)
+    stocked = add_stock(converted)
+    sampled = sample_per_cat(stocked)
+    write_product_csv(sampled, OUTPUT_PATH)
+    print(f"write {len(sampled)} products to {OUTPUT_PATH}")
+    
     
 
 
 if __name__ == "__main__":
     main()
-
-
