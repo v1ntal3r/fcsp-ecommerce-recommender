@@ -18,8 +18,11 @@ class InsertionSort(SortingAlgorithm):
             current = result[i]
             current_key = self._sort_key(current, key, expression)
             j = i - 1
-            while j >= 0 and current_key < self._sort_key(result[j], key, expression): 
+            while j >= 0 and self._comes_before(current_key, self._sort_key(result[j], key, expression), reverse):
                 result[j + 1] = result[j]
                 j -= 1
             result[j + 1] = current
         return result
+
+    
+                
