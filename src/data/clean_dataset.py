@@ -1,4 +1,4 @@
-"""Turn the raw Kaggle files into data/products.csv.
+"""Turn  raw Kaggle files into data/products.csv.
 
 Owner: Vincent. Run once:  python3 -m src.data.clean_dataset
 
