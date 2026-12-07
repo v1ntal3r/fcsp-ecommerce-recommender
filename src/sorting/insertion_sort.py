@@ -23,6 +23,3 @@ class InsertionSort(SortingAlgorithm):
                 j -= 1
             result[j + 1] = current
         return result
-
-    
-                
