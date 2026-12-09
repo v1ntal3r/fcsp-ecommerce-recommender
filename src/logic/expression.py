@@ -93,8 +93,26 @@ class LogicExpression:
         token = self._peek()
         self._pos += 1
         return token
+    
+    
+    def _parse_atom(self): 
+        token = self._advance()
+        if token in VARIABLES:
+            return token
+        if token == "(": 
+            inner = self._parse_equiv()
+            if self._advance() != ")": 
+                raise ValueError("Closing bracket expected")
+            return inner
+        if token is None: 
+            raise ValueError("Expression ended to early")
+        raise ValueError(f"{token} was unexpected")
 
 
+    def _parse_equiv(self):
+        
+    
+    
     def evaluate(self, product) -> bool:
         """Truth value of the expression for one product."""
         raise NotImplementedError("LogicExpression.evaluate (Vincent)")
