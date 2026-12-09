@@ -22,6 +22,12 @@ VARIABLES = {
 }
 SYMBOLS = {"∧", "∨", "¬", "→", "↔", "(", ")"}
 
+ALIASES = {
+    "AND": "∧",
+    "OR": "∨",
+    "NOT": "¬"
+}
+
 
 def variable_value(name, product): 
     """Find the truth value of any variable in P-T"""
@@ -30,14 +36,23 @@ def variable_value(name, product):
         raise ValueError(f"Unknown variable '{name}' – use P, Q, R, S, T")
     return VARIABLES[name](product)
 
+
 def tokenize(text):
-    """tokenize each character of the text to be evaluated afterwards"""
+    """tokenize the text to be evaluated afterwards and compare and append the .upper version to match"""
     i = 0
     results = []
     while i < len(text): 
-        if text[i] in VARIABLES: 
-            results.append(text[i])
-            i +=1
+        if text[i].isalpha(): 
+            start = i
+            while i < len(text) and text[i].isalpha(): 
+                i += 1
+            word = text[start:i]
+            if word.upper() in VARIABLES:
+                results.append(text[start:i].upper())
+            elif word.upper() in ALIASES:
+                results.append(ALIASES[word.upper()])
+            else:
+                raise ValueError(f"Unexpected word '{text[start:i]}' at position {start} to {i-1}")
         elif text[i] in SYMBOLS: 
             results.append(text[i])
             i += 1
@@ -46,6 +61,7 @@ def tokenize(text):
         else: 
             raise ValueError(f"Unexpected character '{text[i]}' at position {i}")
     return results
+
 
 class LogicExpression:
     """A parsed expression such as (P ∧ Q) → ¬R."""
