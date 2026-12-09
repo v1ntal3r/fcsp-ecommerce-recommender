@@ -109,8 +109,15 @@ class LogicExpression:
         raise ValueError(f"{token} was unexpected")
 
 
+    def _parse_not(self): 
+        if self._peek() == "¬": 
+            self._advance()
+            return ("¬", self._parse_not())
+        return self._parse_atom()
+            
+            
     def _parse_equiv(self):
-        
+        return self._parse_not()
     
     
     def evaluate(self, product) -> bool:
