@@ -79,7 +79,21 @@ class LogicExpression:
     """A parsed expression such as (P ∧ Q) → ¬R."""
 
     def __init__(self, text: str) -> None:
-        raise NotImplementedError("LogicExpression.__init__ (Vincent)")
+        self.text = text
+        self._tokens = tokenize(text)
+        self._pos = 0
+    
+    def _peek(self):
+        if self._pos < len(self._tokens):
+            return self._tokens[self._pos]
+        else:
+            return None
+        
+    def _advance(self): 
+        token = self._peek()
+        self._pos += 1
+        return token
+
 
     def evaluate(self, product) -> bool:
         """Truth value of the expression for one product."""
