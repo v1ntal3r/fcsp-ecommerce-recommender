@@ -20,6 +20,7 @@ VARIABLES = {
     "S": lambda product: product.is_bestseller,
     "T": lambda product: product.review_count >= MIN_POPULAR
 }
+SYMBOLS = {"∧", "∨", "¬", "→", "↔", "(", ")"}
 
 
 def variable_value(name, product): 
@@ -29,6 +30,22 @@ def variable_value(name, product):
         raise ValueError(f"Unknown variable '{name}' – use P, Q, R, S, T")
     return VARIABLES[name](product)
 
+def tokenize(text):
+    """tokenize each character of the text to be evaluated afterwards"""
+    i = 0
+    results = []
+    while i < len(text): 
+        if text[i] in VARIABLES: 
+            results.append(text[i])
+            i +=1
+        elif text[i] in SYMBOLS: 
+            results.append(text[i])
+            i += 1
+        elif text[i].isspace():
+            i += 1
+        else: 
+            raise ValueError(f"Unexpected character '{text[i]}' at position {i}")
+    return results
 
 class LogicExpression:
     """A parsed expression such as (P ∧ Q) → ¬R."""
