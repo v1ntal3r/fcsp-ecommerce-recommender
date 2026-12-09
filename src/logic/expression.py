@@ -25,7 +25,9 @@ SYMBOLS = {"∧", "∨", "¬", "→", "↔", "(", ")"}
 ALIASES = {
     "AND": "∧",
     "OR": "∨",
-    "NOT": "¬"
+    "NOT": "¬",
+    "->": "→",
+    "<->": "↔"
 }
 
 
@@ -38,7 +40,11 @@ def variable_value(name, product):
 
 
 def tokenize(text):
-    """tokenize the text to be evaluated afterwards and compare and append the .upper version to match"""
+    """Split an expression into tokens
+    Accept symbols, words and errors via dictionaries
+    Deliberatly not accepting "PandQ" because it is hard to tell if it was intentional
+    raising value error for unknowns
+    """
     i = 0
     results = []
     while i < len(text): 
@@ -53,6 +59,12 @@ def tokenize(text):
                 results.append(ALIASES[word.upper()])
             else:
                 raise ValueError(f"Unexpected word '{text[start:i]}' at position {start} to {i-1}")
+        elif text.startswith("->", i):
+            results.append(ALIASES["->"])
+            i += 2
+        elif text.startswith("<->", i):
+            results.append(ALIASES["<->"])
+            i += 3
         elif text[i] in SYMBOLS: 
             results.append(text[i])
             i += 1
