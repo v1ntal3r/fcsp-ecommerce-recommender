@@ -8,6 +8,27 @@ Variables (group doc, section 4):
 
 from __future__ import annotations
 
+MAX_PRICE = 50
+MIN_RATING = 4.0
+MIN_DISCOUNT = 20
+MIN_POPULAR = 1000
+
+VARIABLES = {
+    "P": lambda product: product.price < MAX_PRICE,
+    "Q": lambda product: product.rating >= MIN_RATING,
+    "R": lambda product: product.discount >= MIN_DISCOUNT,
+    "S": lambda product: product.is_bestseller,
+    "T": lambda product: product.review_count >= MIN_POPULAR
+}
+
+
+def variable_value(name, product): 
+    """Find the truth value of any variable in P-T"""
+    
+    if name not in VARIABLES:
+        raise ValueError(f"Unknown variable '{name}' – use P, Q, R, S, T")
+    return VARIABLES[name](product)
+
 
 class LogicExpression:
     """A parsed expression such as (P ∧ Q) → ¬R."""
@@ -26,3 +47,4 @@ class LogicExpression:
     def is_equivalent(self, other: LogicExpression) -> bool:
         """True if both expressions agree on every row."""
         raise NotImplementedError("LogicExpression.is_equivalent (Vincent)")
+
