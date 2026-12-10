@@ -195,5 +195,11 @@ class LogicExpression:
 
     def is_equivalent(self, other: LogicExpression) -> bool:
         """True if both expressions agree on every row."""
-        raise NotImplementedError("LogicExpression.is_equivalent (Vincent)")
+        table_a = self.truth_table()
+        table_b = other.truth_table()
+        for row_a, row_b in zip(table_a, table_b): 
+            if row_a[1] != row_b[1]: 
+                return False
+        return True
+            
 
