@@ -7,11 +7,13 @@ Variables (group doc, section 4):
 """
 
 from __future__ import annotations
+import itertools
 
 MAX_PRICE = 50
 MIN_RATING = 4.0
 MIN_DISCOUNT = 20
 MIN_POPULAR = 1000
+
 
 VARIABLES = {
     "P": lambda product: product.price < MAX_PRICE,
@@ -21,6 +23,7 @@ VARIABLES = {
     "T": lambda product: product.review_count >= MIN_POPULAR
 }
 SYMBOLS = {"∧", "∨", "¬", "→", "↔", "(", ")"}
+
 
 ALIASES = {
     "AND": "∧",
@@ -181,7 +184,14 @@ class LogicExpression:
         
     def truth_table(self) -> list[tuple[dict, bool]]:
         """Every combination of the variables with the result."""
-        raise NotImplementedError("LogicExpression.truth_table (Vincent)")
+        table = []
+        rows = itertools.product([False, True], repeat=len(VARIABLES))
+        for row in rows: 
+            values = dict(zip(VARIABLES, row))
+            result = self._eval(self.tree, values)
+            table.append((values, result))
+        return table
+
 
     def is_equivalent(self, other: LogicExpression) -> bool:
         """True if both expressions agree on every row."""
