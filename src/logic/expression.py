@@ -117,7 +117,8 @@ class LogicExpression:
             
             
     def _parse_equiv(self):
-        return self._parse_and()
+        return self._parse_or()
+    
     
     def _parse_and(self): 
         left = self._parse_not()
@@ -127,8 +128,14 @@ class LogicExpression:
             left = ( "∧", left, right)
         return left
             
-        
-
+            
+    def _parse_or(self): 
+        left = self._parse_and()
+        while self._peek() == "∨": 
+            self._advance()
+            right = self._parse_and()
+            left = ("∨", left, right)
+        return left
         
         
     def evaluate(self, product) -> bool:
