@@ -82,6 +82,7 @@ class LogicExpression:
         self.text = text
         self._tokens = tokenize(text)
         self._pos = 0
+        self.tree = 
     
     def _peek(self):
         if self._pos < len(self._tokens):
@@ -143,7 +144,12 @@ class LogicExpression:
         return left
     
     def _parse_equiv(self):
-        return self._parse_implies()
+        left = self._parse_implies()
+        while self._peek() == "↔": 
+            self._advance()
+            right = self._parse_implies()
+            left = ( "↔", left, right)
+        return left
         
     def evaluate(self, product) -> bool:
         """Truth value of the expression for one product."""
