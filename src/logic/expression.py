@@ -153,10 +153,30 @@ class LogicExpression:
             left = ( "↔", left, right)
         return left
         
+        
     def evaluate(self, product) -> bool:
         """Truth value of the expression for one product."""
-        raise NotImplementedError("LogicExpression.evaluate (Vincent)")
-
+        return self._eval(self.tree, product)
+        
+    def _eval(self, node, product):
+        if isinstance(node, str):
+            return variable_value(node, product)
+        if node[0] == "¬": 
+            return not self._eval(node[1], product)
+        operator, left, right = node
+        a = self._eval(left, product)
+        b = self._eval(right, product)
+        if operator == "∧":
+            return a and b
+        if operator == "∨":
+            return a or b
+        if operator == "→":
+            return not a or b
+        if operator == "↔":
+            return a == b
+            
+        
+        
     def truth_table(self) -> list[tuple[dict, bool]]:
         """Every combination of the variables with the result."""
         raise NotImplementedError("LogicExpression.truth_table (Vincent)")
