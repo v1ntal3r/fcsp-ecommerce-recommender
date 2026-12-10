@@ -82,7 +82,9 @@ class LogicExpression:
         self.text = text
         self._tokens = tokenize(text)
         self._pos = 0
-        self.tree = 
+        self.tree = self._parse_equiv()
+        if self._peek() != None: 
+            raise ValueError(f"Unexpected {self._peek()} Token")
     
     def _peek(self):
         if self._pos < len(self._tokens):
