@@ -95,6 +95,13 @@ class LogicExpression:
         return token
     
     
+    def _parse_not(self):
+        if self._peek() == "¬": 
+            self._advance()
+            return ("¬", self._parse_not())
+        return self._parse_atom()
+
+        
     def _parse_atom(self): 
         token = self._advance()
         if token in VARIABLES:
@@ -107,19 +114,23 @@ class LogicExpression:
         if token is None: 
             raise ValueError("Expression ended to early")
         raise ValueError(f"{token} was unexpected")
-
-
-    def _parse_not(self): 
-        if self._peek() == "¬": 
-            self._advance()
-            return ("¬", self._parse_not())
-        return self._parse_atom()
             
             
     def _parse_equiv(self):
-        return self._parse_not()
+        return self._parse_and()
     
-    
+    def _parse_and(self): 
+        left = self._parse_not()
+        while self._peek() == "∧": 
+            self._advance()
+            right = self._parse_not()
+            left = ( "∧", left, right)
+        return left
+            
+        
+
+        
+        
     def evaluate(self, product) -> bool:
         """Truth value of the expression for one product."""
         raise NotImplementedError("LogicExpression.evaluate (Vincent)")
