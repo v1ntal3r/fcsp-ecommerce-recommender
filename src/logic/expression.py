@@ -156,16 +156,19 @@ class LogicExpression:
         
     def evaluate(self, product) -> bool:
         """Truth value of the expression for one product."""
-        return self._eval(self.tree, product)
+        values = {}
+        for letter in VARIABLES: 
+            values[letter] = variable_value(letter, product)
+        return self._eval(self.tree, values)
         
-    def _eval(self, node, product):
+    def _eval(self, node, values):
         if isinstance(node, str):
-            return variable_value(node, product)
+            return values[node.upper()]
         if node[0] == "¬": 
-            return not self._eval(node[1], product)
+            return not self._eval(node[1], values)
         operator, left, right = node
-        a = self._eval(left, product)
-        b = self._eval(right, product)
+        a = self._eval(left, values)
+        b = self._eval(right, values)
         if operator == "∧":
             return a and b
         if operator == "∨":
@@ -174,7 +177,6 @@ class LogicExpression:
             return not a or b
         if operator == "↔":
             return a == b
-            
         
         
     def truth_table(self) -> list[tuple[dict, bool]]:
