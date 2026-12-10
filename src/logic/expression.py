@@ -114,10 +114,6 @@ class LogicExpression:
         if token is None: 
             raise ValueError("Expression ended to early")
         raise ValueError(f"{token} was unexpected")
-            
-            
-    def _parse_equiv(self):
-        return self._parse_or()
     
     
     def _parse_and(self): 
@@ -137,6 +133,17 @@ class LogicExpression:
             left = ("∨", left, right)
         return left
         
+    
+    def _parse_implies(self): 
+        left = self._parse_or()
+        if self._peek() == "→":
+            self._advance()
+            right = self._parse_implies()
+            return ("→", left, right)
+        return left
+    
+    def _parse_equiv(self):
+        return self._parse_implies()
         
     def evaluate(self, product) -> bool:
         """Truth value of the expression for one product."""
