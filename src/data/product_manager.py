@@ -1,6 +1,6 @@
 """Holds the list of products and everything that loads, changes or saves it.
 
-Owners: Vincent (load_csv), Arris (add, delete, edit, save).
+Owners: Vincent (load_csv), Erris (add, delete, edit, save).
 """
 
 from __future__ import annotations
@@ -20,20 +20,20 @@ class ProductManager:
         raise NotImplementedError("ProductManager.load_csv (Vincent)")
 
     def save_csv(self, path: str, products: list[Product] | None = None) -> None:
-        """Write all products, or the given filtered list, to a CSV file. (Arris)"""
-        raise NotImplementedError("ProductManager.save_csv (Arris)")
+        """Write all products, or the given filtered list, to a CSV file. (Erris)"""
+        raise NotImplementedError("ProductManager.save_csv (Erris)")
 
     def add_product(self, product: Product) -> None:
-        """Add a product; refuse a duplicate product_id. (Arris)"""
-        raise NotImplementedError("ProductManager.add_product (Arris)")
+        """Add a product; refuse a duplicate product_id. (Erris)"""
+        raise NotImplementedError("ProductManager.add_product (Erris)")
 
     def delete_product(self, product_id: str) -> bool:
-        """Delete by id; return False instead of crashing on an unknown id. (Arris)"""
-        raise NotImplementedError("ProductManager.delete_product (Arris)")
+        """Delete by id; return False instead of crashing on an unknown id. (Erris)"""
+        raise NotImplementedError("ProductManager.delete_product (Erris)")
 
     def edit_product(self, product_id: str, **changes) -> None:
-        """Change allowed fields only, validating the new values. (Arris)"""
-        raise NotImplementedError("ProductManager.edit_product (Arris)")
+        """Change allowed fields only, validating the new values. (Erris)"""
+        raise NotImplementedError("ProductManager.edit_product (Erris)")
 
     def get_all(self) -> list[Product]:
         """Return the product list."""
