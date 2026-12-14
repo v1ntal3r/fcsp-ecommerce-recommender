@@ -17,4 +17,15 @@ def logical_search(products: list, expression) -> list:
 
 def binary_search(sorted_products: list, key: str, target):
     """Find a product by a numeric field in a list sorted by that field."""
-    
+    low = 0
+    high = len(sorted_products) - 1
+    while low <= high:
+        middle = (low + high)//2
+        guess = getattr(sorted_products[middle], key)
+        if guess == target: 
+            return sorted_products[middle]
+        elif guess > target:
+            high = middle - 1
+        elif guess < target:
+            low = middle + 1
+    return None
