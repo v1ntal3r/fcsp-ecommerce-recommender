@@ -7,10 +7,14 @@ from __future__ import annotations
 
 
 def logical_search(products: list, expression) -> list:
-    """All products for which the expression is True."""
-    raise NotImplementedError("logical_search (Vincent)")
+    """search products which folloe the expression, each product is evaluated"""
+    matches = []
+    for product in products: 
+        if expression.evaluate(product): # from expression return true or false
+            matches.append(product)
+    return matches
 
 
 def binary_search(sorted_products: list, key: str, target):
     """Find a product by a numeric field in a list sorted by that field."""
-    raise NotImplementedError("binary_search (Vincent)")
+    
