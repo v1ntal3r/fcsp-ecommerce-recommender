@@ -18,7 +18,7 @@ Needs Python 3.11 or newer (tkinter comes with Python).
 | --- | --- |
 | Vincent | Data cleaning, sorting algorithms, logic engine and truth tables, logical search, performance analysis, integration, planning of strucutre|
 | Danis | Recommendations, GUI (shared with Vincent) |
-| Arris | Product class, adding/editing/deleting products, saving to CSV |
+| Erris | Product class, adding/editing/deleting products, saving to CSV |
 | Nare | Users and login, input validation, basic search, export |
 
 Full plan: see the group Google Doc.
