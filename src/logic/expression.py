@@ -82,6 +82,8 @@ class LogicExpression:
     """A parsed expression such as (P ∧ Q) → ¬R."""
 
     def __init__(self, text: str) -> None:
+        """turns text into tokens and that into a tree that is created through self._parse_equiv to later evaluate the logical expression
+        Raises error when an enexpected character or value appears        """
         self.text = text
         self._tokens = tokenize(text)
         self._pos = 0
@@ -90,18 +92,23 @@ class LogicExpression:
             raise ValueError(f"Unexpected {self._peek()} Token")
     
     def _peek(self):
+        """peek looks at the current positions token, only looks no action, as long as its within the length, if it isnt
+        then it returns none showing the text is over"""
         if self._pos < len(self._tokens):
             return self._tokens[self._pos]
         else:
             return None
         
-    def _advance(self): 
+    def _advance(self):
+        """first look at the current token in peek then move the position one to the right and return the token""" 
         token = self._peek()
         self._pos += 1
         return token
     
     
     def _parse_not(self):
+        """highest step of figuring out what it is, the not condition, if peek is not "not"then pass it on, else call 
+        itself recursivly so a double not is possible"""
         if self._peek() == "¬": 
             self._advance()
             return ("¬", self._parse_not())
@@ -109,6 +116,7 @@ class LogicExpression:
 
         
     def _parse_atom(self): 
+        """after checking the token for not next check """
         token = self._advance()
         if token in VARIABLES:
             return token
