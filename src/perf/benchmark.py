@@ -13,6 +13,13 @@ from types import SimpleNamespace
 REPEATS = 3
 DATA_PATH = "data/products.csv"
 SEED = 25112026 #simply the date we started working on this (to keep results repreducable)
+SIZES = [100, 500, 1000, 2000, 5000, 10000, 20000]
+INSERTION_LIMIT = 5000
+SORT_KEY = "price"
+from src.sorting.insertion_sort import InsertionSort
+from src.sorting.merge_sort import MergeSort
+from src.sorting.quick_sort import QuickSort
+
 
 
 def load_benchmark_items(n): 
@@ -40,5 +47,24 @@ def time_sort(algorithm, items, key, expression=None, repeats=REPEATS):
         times.append(finish - start)
     return statistics.median(times)
     
+    
+def benchmark_sizes(sizes=SIZES):
+    algorithms = [InsertionSort(), MergeSort(), QuickSort()]
+    results = {}
+    for algorithm in algorithms:
+        results[algorithm.name] = []
+    for n in sizes:
+        items = load_benchmark_items(n)
+        for algorithm in algorithms:
+            if algorithm.name == "InsertionSort" and n > INSERTION_LIMIT:
+                continue
+            seconds = time_sort(algorithm, items, SORT_KEY)
+            results[algorithm.name].append((n, seconds))
+            print(f"{n:>6} {algorithm.name:<14} {seconds:.4f} s")
+    return results
+
+
+
+
 def run_benchmarks():
     raise NotImplementedError("run_benchmarks (Vincent)")
