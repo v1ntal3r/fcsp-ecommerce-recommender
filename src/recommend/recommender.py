@@ -25,7 +25,15 @@ class Recommender:
 
     def top_rated(self, n: int, min_rating: float) -> list:
         """The n best products above a minimum rating."""
-        raise NotImplementedError("Recommender.top_rated (Danis)")
+        products = self._manager.get_all()
+        top_products = []
+        for product in products:
+            if product.rating >= min_rating:
+                top_products.append(product)
+        sorter = MergeSort()
+        toprated_products = sorter.sort(top_products, key="rating", reverse=True)
+        return toprated_products[:n]
+
 
     def for_customer(self, customer, n: int) -> list:
         """Products from the customer's preferred categories that are recommended."""
