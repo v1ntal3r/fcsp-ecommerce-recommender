@@ -20,3 +20,12 @@ class Recommendations(ttk.Frame):
         ttk.Label(self, text="Number of products").grid(row=3, column=0)
         self.amount = ttk.Entry(self)
         self.amount.grid(row=3, column=1)
+
+        ttk.Button(self, text="Within Budget").grid(row=4, column=0, pady=10)
+        ttk.Button(self, text="Top Rated").grid(row=4, column=1, pady=10)
+        self.table = ttk.Treeview(self, columns=("name", "price", "rating"), show="headings")
+        self.table.grid(row=5, column=0, columnspan=2, pady=10)
+        self.table.heading("name", text="Product Name")
+        self.table.heading("price", text="Price (€)")
+        self.table.heading("rating", text="Rating")
+
