@@ -9,6 +9,7 @@ import random
 import time
 import statistics
 from types import SimpleNamespace
+import matplotlib.pyplot as plt
 
 REPEATS = 3
 DATA_PATH = "data/products.csv"
@@ -64,7 +65,20 @@ def benchmark_sizes(sizes=SIZES):
     return results
 
 
-
+def plot_sizes(results):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for name, pairs in results.items():
+        ns = [n for n, seconds in pairs]
+        times = [seconds for t, seconds in pairs]
+        ax.plot(ns, times, marker="o", label=name)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel("Number of products (n)")
+    ax.set_ylabel("Time (s)")
+    ax.set_title("Sorting time vs. input size")
+    ax.legend()
+    ax.grid(True, which="both", alpha=0.3)
+    return fig
 
 def run_benchmarks():
     raise NotImplementedError("run_benchmarks (Vincent)")
