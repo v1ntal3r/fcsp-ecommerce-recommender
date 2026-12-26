@@ -1,0 +1,22 @@
+import tkinter as tk
+from tkinter import ttk
+
+class Recommendations(ttk.Frame):
+    """Shows product recommendations."""
+
+    def __init__(self, parent):
+        super().__init__(parent)
+        title = ttk.Label(self, text="Product Recommendations")
+        title.grid(row=0, column=0, columnspan=2, pady=10)
+        ttk.Label(self, text="Budget (€)").grid(row=1, column=0)
+
+        self.budget = ttk.Entry(self)
+        self.budget.grid(row=1, column=1)
+
+        ttk.Label(self, text="Minimum rating").grid(row=2, column=0)
+        self.rating = ttk.Entry(self)
+        self.rating.grid(row=2, column=1)
+
+        ttk.Label(self, text="Number of products").grid(row=3, column=0)
+        self.amount = ttk.Entry(self)
+        self.amount.grid(row=3, column=1)
