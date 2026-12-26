@@ -15,7 +15,7 @@ class QuickSort(SortingAlgorithm):
         rng = random.Random(SEED)
         return self._quicksort(products, key, expression, reverse, rng)
 
-    
+
     def _quicksort(self, products: list, key: str, expression, reverse, rng) -> list:
         if len(products) > 1:
             pivot = rng.choice(products)

@@ -1,6 +1,6 @@
 """Main tkinter window.
 
-Owners: Danis + Vincent (screen split agreed on Wed 02/12).
+Owners: Danis
 Screens to come: login, product table, add/edit/delete form, search and
 filter panel, sort panel, truth table view, recommendations, export,
 performance plots.
