@@ -3,9 +3,9 @@ from tkinter import ttk
 
 class Recommendations(ttk.Frame):
     """Shows product recommendations."""
-
-    def __init__(self, parent):
+    def __init__(self, parent,recommender):
         super().__init__(parent)
+        self.recommender=recommender
         title = ttk.Label(self, text="Product Recommendations")
         title.grid(row=0, column=0, columnspan=2, pady=10)
         ttk.Label(self, text="Budget (€)").grid(row=1, column=0)
@@ -33,7 +33,14 @@ class Recommendations(ttk.Frame):
         try:
             budget=float(self.budget.get())
             amount=int(self.amount.get())
-            print(budget,amount)
+            products=self.recommender.within_budget(budget,amount)
+            self.show_products(products)
         except ValueError:
             print("Please enter a number")
 
+    def show_products(self,products):
+        rows=self.table.get_children()
+        for row in rows:
+            self.table.delete(row)
+        for product in products:
+           self.table.insert("","end",values=(product.name,product.price,product.rating))
