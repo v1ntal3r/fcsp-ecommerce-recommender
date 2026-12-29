@@ -21,11 +21,19 @@ class Recommendations(ttk.Frame):
         self.amount = ttk.Entry(self)
         self.amount.grid(row=3, column=1)
 
-        ttk.Button(self, text="Within Budget").grid(row=4, column=0, pady=10)
+        ttk.Button(self, text="Within Budget", command=self.show_budget).grid(row=4,column=0,pady=10)
         ttk.Button(self, text="Top Rated").grid(row=4, column=1, pady=10)
         self.table = ttk.Treeview(self, columns=("name", "price", "rating"), show="headings")
         self.table.grid(row=5, column=0, columnspan=2, pady=10)
         self.table.heading("name", text="Product Name")
         self.table.heading("price", text="Price (€)")
         self.table.heading("rating", text="Rating")
+
+    def show_budget(self):
+        try:
+            budget=float(self.budget.get())
+            amount=int(self.amount.get())
+            print(budget,amount)
+        except ValueError:
+            print("Please enter a number")
 
