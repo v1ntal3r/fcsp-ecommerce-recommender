@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, messagebox
 
 class Recommendations(ttk.Frame):
     """Shows product recommendations."""
@@ -33,10 +33,16 @@ class Recommendations(ttk.Frame):
         try:
             budget=float(self.budget.get())
             amount=int(self.amount.get())
+            if budget < 0:
+                messagebox.showerror("Invalid input", "Budget cannot be negative")
+                return
+            if amount<=0:
+                messagebox.showerror("Invalid input", "Amount must be greater than 0")
+                return
             products=self.recommender.within_budget(budget,amount)
             self.show_products(products)
         except ValueError:
-            print("Please enter a number")
+            messagebox.showerror("Invalid input", "Please enter valid numbers")
 
     def show_products(self,products):
         rows=self.table.get_children()
@@ -49,7 +55,13 @@ class Recommendations(ttk.Frame):
         try:
             rating = float(self.rating.get())
             amount = int(self.amount.get())
+            if rating < 0 or rating > 5:
+                messagebox.showerror("Invalid input", "Please enter a rating between 0 and 5")
+                return
+            if amount<=0:
+                messagebox.showerror("Invalid input", "Amount must be greater than 0")
+                return
             products=self.recommender.top_rated(amount,rating)
             self.show_products(products)
         except ValueError:
-            print("Please enter a number")
+            messagebox.showerror("Invalid input", "Please enter valid numbers")
