@@ -22,7 +22,7 @@ class Recommendations(ttk.Frame):
         self.amount.grid(row=3, column=1)
 
         ttk.Button(self, text="Within Budget", command=self.show_budget).grid(row=4,column=0,pady=10)
-        ttk.Button(self, text="Top Rated").grid(row=4, column=1, pady=10)
+        ttk.Button(self, text="Top Rated",command=self.show_top_rated).grid(row=4, column=1, pady=10)
         self.table = ttk.Treeview(self, columns=("name", "price", "rating"), show="headings")
         self.table.grid(row=5, column=0, columnspan=2, pady=10)
         self.table.heading("name", text="Product Name")
@@ -44,3 +44,12 @@ class Recommendations(ttk.Frame):
             self.table.delete(row)
         for product in products:
            self.table.insert("","end",values=(product.name,product.price,product.rating))
+
+    def show_top_rated(self):
+        try:
+            rating = float(self.rating.get())
+            amount = int(self.amount.get())
+            products=self.recommender.top_rated(amount,rating)
+            self.show_products(products)
+        except ValueError:
+            print("Please enter a number")
